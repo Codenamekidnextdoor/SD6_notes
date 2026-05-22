@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture Styles — Study Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: #2a2f45;
+    --accent1: #5b8fff;
+    --accent2: #3ecfb2;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --accent5: #c77dff;
+    --text: #e8ecf4;
+    --muted: #7a82a0;
+    --code-bg: #0a0c12;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1b3e 0%, #0d0f14 50%, #0d1e1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(91,143,255,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(62,207,178,0.08) 0%, transparent 50%);
+  }
+  .hero-inner { position: relative; max-width: 900px; margin: auto; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(91,143,255,0.15);
+    border: 1px solid rgba(91,143,255,0.35);
+    color: var(--accent1);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--accent2); }
+  .hero p { color: var(--muted); max-width: 600px; font-size: 15px; }
+
+  .nav-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 28px;
+  }
+  .nav-pills a {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all .2s;
+  }
+  .nav-pills a:hover { border-color: var(--accent1); color: var(--accent1); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 48px 28px 80px; }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    display: flex; align-items: center; gap: 14px;
+    margin: 56px 0 24px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .section-head h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .card-accent-left {
+    border-left: 3px solid var(--accent1);
+  }
+  .card p { margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ── KEY QUESTION GRID ── */
+  .kq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kq-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .kq-item:hover { border-color: var(--accent2); color: var(--text); }
+  .kq-item .kq-icon { font-size: 18px; display: block; margin-bottom: 6px; }
+
+  /* ── PRO/CON ── */
+  .procon { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  @media (max-width: 600px) { .procon { grid-template-columns: 1fr; } }
+  .pros, .cons {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .pros { border-top: 3px solid var(--accent2); }
+  .cons { border-top: 3px solid var(--accent3); }
+  .pros h4 { color: var(--accent2); font-family: 'Syne', sans-serif; margin-bottom: 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .cons h4 { color: var(--accent3); font-family: 'Syne', sans-serif; margin-bottom: 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .pros li, .cons li { list-style: none; padding-left: 16px; position: relative; font-size: 13.5px; margin-bottom: 6px; color: var(--muted); }
+  .pros li::before { content: '+'; position: absolute; left: 0; color: var(--accent2); font-weight: 700; }
+  .cons li::before { content: '−'; position: absolute; left: 0; color: var(--accent3); font-weight: 700; }
+
+  /* ── MNEMONIC ── */
+  .mnemonic {
+    background: linear-gradient(135deg, rgba(255,209,102,0.07), rgba(199,125,255,0.07));
+    border: 1px solid rgba(255,209,102,0.25);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .mnemonic-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .mnemonic h4 { font-family: 'Syne', sans-serif; color: var(--accent4); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px; }
+  .mnemonic p { font-size: 13.5px; color: var(--muted); }
+  .mnemonic strong { color: var(--text); }
+
+  /* ── CODE ── */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    overflow-x: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    margin: 14px 0;
+    color: #abb2bf;
+  }
+  .kw { color: #c678dd; }
+  .fn { color: #61afef; }
+  .str { color: #98c379; }
+  .cm { color: #5c6370; font-style: italic; }
+  .num { color: #d19a66; }
+  .cls { color: #e5c07b; }
+
+  /* ── DIAGRAM / IMAGE EMBED ── */
+  .diagram-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .diagram-box .diagram-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 14px;
+  }
+
+  /* ── TIER DIAGRAM (SVG inline) ── */
+  .tier-svg-wrap { overflow-x: auto; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+  .badge-blue { background: rgba(91,143,255,0.18); color: var(--accent1); border: 1px solid rgba(91,143,255,0.3); }
+  .badge-green { background: rgba(62,207,178,0.18); color: var(--accent2); border: 1px solid rgba(62,207,178,0.3); }
+  .badge-red { background: rgba(255,107,107,0.18); color: var(--accent3); border: 1px solid rgba(255,107,107,0.3); }
+  .badge-yellow { background: rgba(255,209,102,0.18); color: var(--accent4); border: 1px solid rgba(255,209,102,0.3); }
+  .badge-purple { background: rgba(199,125,255,0.18); color: var(--accent5); border: 1px solid rgba(199,125,255,0.3); }
+
+  /* ── REST CONSTRAINTS TABLE ── */
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+    color: var(--muted);
+  }
+  td strong { color: var(--text); }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .check { color: var(--accent2); font-size: 14px; }
+  .cross { color: var(--muted); font-size: 14px; }
+
+  /* ── HIGHLIGHT CALLOUT ── */
+  .callout {
+    background: rgba(91,143,255,0.06);
+    border-left: 3px solid var(--accent1);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--accent1); }
+
+  /* ── QUICK QUIZ PROMPT ── */
+  .self-check {
+    background: rgba(62,207,178,0.05);
+    border: 1px dashed rgba(62,207,178,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .self-check h4 { color: var(--accent2); font-family: 'Syne', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+  .self-check ol { padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+  .self-check ol li { margin-bottom: 4px; }
+
+  /* ── SCROLL PROGRESS ── */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    z-index: 999; width: 0%;
+    transition: width .1s;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 40px;
+    text-align: center;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* ── TIER VISUAL ── */
+  .tier-layer {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 6px;
+  }
+  .tier-layer .tl { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; width: 150px; flex-shrink: 0; }
+  .tier-layer .tc { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tier-layer .tc span {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 11px;
+    padding: 3px 10px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+  .tier-pres .tc span { border-color: rgba(91,143,255,0.4); color: var(--accent1); }
+  .tier-biz .tc span  { border-color: rgba(62,207,178,0.4); color: var(--accent2); }
+  .tier-pers .tc span { border-color: rgba(255,209,102,0.4); color: var(--accent4); }
+  .tier-db .tc span   { border-color: rgba(255,107,107,0.4); color: var(--accent3); }
+
+  .tier-arrow {
+    text-align: center; color: var(--muted); font-size: 16px; margin: 2px 0 2px 18px;
+  }
+
+  /* ── P2P VISUAL ── */
+  .p2p-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    max-width: 340px; margin: 14px auto;
+  }
+  .peer-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .peer-node:hover { border-color: var(--accent5); color: var(--accent5); }
+  .peer-node .pn-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+
+  /* ── ABBREV TABLE ── */
+  .abbrev-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .abbrev-key {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1.1rem; color: var(--accent1); width: 28px; flex-shrink: 0;
+  }
+  .abbrev-val { font-size: 13.5px; color: var(--muted); }
+  .abbrev-val strong { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="pb"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Lecture 6 · Architecture Styles Part 1</div>
+    <h1>Software <span>Architecture</span><br>Study Notes</h1>
+    <p>Monolithic · Client-Server · Multi-Tier · REST · Peer-to-Peer — with code, mnemonics &amp; visual diagrams.</p>
+    <div class="nav-pills">
+      <a href="#overview">Overview</a>
+      <a href="#monolithic">Monolithic</a>
+      <a href="#client-server">Client-Server</a>
+      <a href="#multitier">Multi-Tier</a>
+      <a href="#rest">REST</a>
+      <a href="#p2p">Peer-to-Peer</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════════════════
+     SECTION 0 — KEY QUESTIONS
+════════════════════════════════════ -->
+<div id="overview">
+  <div class="section-head">
+    <span class="section-num">§ 0</span>
+    <h2>Why Architecture? — The 7 Key Questions</h2>
+  </div>
+
+  <div class="mnemonic">
+    <div class="mnemonic-icon">🧠</div>
+    <div>
+      <h4>Mnemonic — "DC LF DEM"</h4>
+      <p>
+        <strong>D</strong>ecompose →
+        <strong>C</strong>lassify →
+        <strong>L</strong>ogical flow →
+        <strong>F</strong>low (deployment) →
+        <strong>D</strong>ynamic (change) →
+        <strong>E</strong>xtensible →
+        <strong>M</strong>aintainable
+      </p>
+    </div>
+  </div>
+
+  <div class="kq-grid">
+    <div class="kq-item"><span class="kq-icon">🔩</span>How do we <strong>decompose</strong> into components?</div>
+    <div class="kq-item"><span class="kq-icon">🏷️</span>How are components <strong>classified</strong>?</div>
+    <div class="kq-item"><span class="kq-icon">➡️</span>Is there a <strong>logical flow</strong>?</div>
+    <div class="kq-item"><span class="kq-icon">🚀</span>How is it <strong>deployed</strong>?</div>
+    <div class="kq-item"><span class="kq-icon">🔄</span>How does it <strong>respond to change</strong>?</div>
+    <div class="kq-item"><span class="kq-icon">🔌</span>Is it <strong>extensible</strong>?</div>
+    <div class="kq-item"><span class="kq-icon">🛠️</span>How <strong>maintainable</strong> is it?</div>
+  </div>
+
+  <div class="callout">
+    <strong>Important:</strong> Real systems rarely use ONE style. They are hybrid. E.g., Skype combines <em>Client-Server</em> with <em>Peer-to-Peer</em>. Each style is covered with broad strokes — each could fill an entire course.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 1 — MONOLITHIC
+════════════════════════════════════ -->
+<div id="monolithic">
+  <div class="section-head">
+    <span class="section-num">§ 1</span>
+    <h2>Monolithic Architecture</h2>
+  </div>
+
+  <div class="card card-accent-left">
+    <p><span class="badge badge-blue">Definition</span> A <strong>single-tiered</strong> software system that combines all requirements (UI, business logic, data access) into <strong>one application</strong>. It is self-contained — no conceptual decomposition into independent components.</p>
+    <p><strong>Example:</strong> Microsoft Word — typing, image handling, line breaking, file saving — all inside one application.</p>
+  </div>
+
+  <div class="mnemonic">
+    <div class="mnemonic-icon">🏛️</div>
+    <div>
+      <h4>Remember it as: "ONE BIG BLOCK"</h4>
+      <p>Think of a giant monolith stone — everything is fused together, you can't swap a piece out without cracking the whole thing.</p>
+    </div>
+  </div>
+
+  <div class="procon">
+    <div class="pros">
+      <h4>✅ Pros</h4>
+      <ul>
+        <li>Easy to develop initially</li>
+        <li>Easy to deploy (single unit)</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>❌ Cons</h4>
+      <ul>
+        <li>Codebase harder to understand over time</li>
+        <li>Large size → performance drop</li>
+        <li>Difficult to maintain and change</li>
+        <li>Only scales by running multiple copies (1D scaling)</li>
+        <li>Technology lock-in — hard to swap components</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:13.5px; margin-bottom:10px;">Pseudocode — everything in one file/app:</p>
+<pre><span class="cm">// Monolithic: UI + Logic + Data all together</span>
+<span class="kw">class</span> <span class="cls">WordProcessor</span>:
+    <span class="kw">def</span> <span class="fn">render_ui</span>(self):           <span class="cm"># Presentation</span>
+        ...
+    <span class="kw">def</span> <span class="fn">apply_formatting</span>(self):    <span class="cm"># Business logic</span>
+        ...
+    <span class="kw">def</span> <span class="fn">save_to_disk</span>(self):        <span class="cm"># Data access</span>
+        ...
+<span class="cm"># All in one — no separation!</span></pre>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 2 — CLIENT-SERVER
+════════════════════════════════════ -->
+<div id="client-server">
+  <div class="section-head">
+    <span class="section-num">§ 2</span>
+    <h2>Client-Server Architecture</h2>
+  </div>
+
+  <div class="card card-accent-left">
+    <p><span class="badge badge-green">Definition</span> Divides functionality into two parts: a <strong>server</strong> that provides resources/services and <strong>listens</strong> for requests, and a <strong>client</strong> that <strong>requests</strong> those resources.</p>
+    <p>The client treats the server as a <strong>black box</strong> — it doesn't care <em>how</em> the server does things, only <em>what</em> it returns. Servers may expose an <strong>API</strong> to restrict message formats.</p>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-label">Client-Server Topology</div>
+    <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+      <!-- Server -->
+      <rect x="205" y="100" width="90" height="60" rx="8" fill="#1c2030" stroke="#5b8fff" stroke-width="1.5"/>
+      <text x="250" y="135" text-anchor="middle" fill="#5b8fff" font-family="monospace" font-size="12">Server</text>
+      <!-- Clients -->
+      <g fill="#1c2030" stroke="#3ecfb2" stroke-width="1">
+        <rect x="20" y="30" width="70" height="40" rx="6"/><text x="55" y="55" text-anchor="middle" fill="#3ecfb2" font-family="monospace" font-size="10">Client</text>
+        <rect x="410" y="30" width="70" height="40" rx="6"/><text x="445" y="55" text-anchor="middle" fill="#3ecfb2" font-family="monospace" font-size="10">Client</text>
+        <rect x="20" y="190" width="70" height="40" rx="6"/><text x="55" y="215" text-anchor="middle" fill="#3ecfb2" font-family="monospace" font-size="10">Client</text>
+        <rect x="410" y="190" width="70" height="40" rx="6"/><text x="445" y="215" text-anchor="middle" fill="#3ecfb2" font-family="monospace" font-size="10">Client</text>
+        <rect x="215" y="10" width="70" height="40" rx="6"/><text x="250" y="35" text-anchor="middle" fill="#3ecfb2" font-family="monospace" font-size="10">Client</text>
+        <rect x="215" y="210" width="70" height="40" rx="6"/><text x="250" y="235" text-anchor="middle" fill="#3ecfb2" font-family="monospace" font-size="10">Client</text>
+      </g>
+      <!-- Arrows -->
+      <g stroke="#5c6370" stroke-width="1" stroke-dasharray="5,3" fill="none" marker-end="url(#arr)">
+        <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c6370"/></marker></defs>
+        <line x1="92" y1="55" x2="200" y2="118"/>
+        <line x1="408" y1="55" x2="300" y2="118"/>
+        <line x1="92" y1="210" x2="200" y2="148"/>
+        <line x1="408" y1="210" x2="300" y2="148"/>
+        <line x1="250" y1="52" x2="250" y2="98"/>
+        <line x1="250" y1="162" x2="250" y2="208"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="mnemonic">
+    <div class="mnemonic-icon">📞</div>
+    <div>
+      <h4>Analogy — Think of a Restaurant</h4>
+      <p>You (<strong>client</strong>) order food. The kitchen (<strong>server</strong>) prepares it. You don't know <em>how</em> the chef cooks — you just get the result. The menu is the <strong>API</strong>.</p>
+    </div>
+  </div>
+
+  <div class="procon">
+    <div class="pros">
+      <h4>✅ Pros</h4>
+      <ul>
+        <li>Separation of concerns</li>
+        <li>Scalable (add clients/servers)</li>
+        <li>Centralised security & control</li>
+        <li>Deploy clients/servers anywhere</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>❌ Cons</h4>
+      <ul>
+        <li>Difficult to manage traffic</li>
+        <li>Single point of failure (server down → everyone down)</li>
+        <li>Server maintenance cost</li>
+      </ul>
+    </div>
+  </div>
+
+<pre><span class="cm"># Simple Client-Server in Python (pseudocode)</span>
+
+<span class="cm"># SERVER</span>
+<span class="kw">class</span> <span class="cls">Server</span>:
+    <span class="kw">def</span> <span class="fn">listen</span>(self):
+        <span class="kw">while</span> <span class="kw">True</span>:
+            request = self.<span class="fn">receive_request</span>()
+            response = self.<span class="fn">process</span>(request)
+            self.<span class="fn">send</span>(response)
+
+    <span class="kw">def</span> <span class="fn">process</span>(self, request):
+        <span class="cm"># Black box — client doesn't see this</span>
+        <span class="kw">return</span> database.<span class="fn">query</span>(request)
+
+<span class="cm"># CLIENT</span>
+<span class="kw">class</span> <span class="cls">Client</span>:
+    <span class="kw">def</span> <span class="fn">get_data</span>(self, query):
+        self.<span class="fn">send_request</span>(query)  <span class="cm"># Doesn't know HOW server works</span>
+        <span class="kw">return</span> self.<span class="fn">receive_response</span>()</pre>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 3 — MULTI-TIER
+════════════════════════════════════ -->
+<div id="multitier">
+  <div class="section-head">
+    <span class="section-num">§ 3</span>
+    <h2>Multi-Tier Architecture</h2>
+  </div>
+
+  <div class="card card-accent-left">
+    <p>Client-Server describes a <strong>family</strong> of styles. The simplest is the <strong>2-tier model</strong> (client = presentation, server = logic + data). This extends to <strong>3-tier</strong> and <strong>n-tier</strong> models.</p>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-label">N-Tier Layer Stack — Closed by Default</div>
+    <div style="max-width:500px; margin:auto;">
+      <div style="text-align:center; font-family:monospace; font-size:11px; color:var(--muted); margin-bottom:8px;">↓ Request flows down ↓</div>
+      <div class="tier-layer tier-pres">
+        <div class="tl">Presentation</div>
+        <div class="tc"><span>UI Component</span><span>View</span><span>Template</span></div>
+        <div style="margin-left:auto;"><span class="badge badge-blue">CLOSED</span></div>
+      </div>
+      <div class="tier-arrow">↕</div>
+      <div class="tier-layer tier-biz">
+        <div class="tl">Business</div>
+        <div class="tc"><span>Controller</span><span>Rules</span><span>Services</span></div>
+        <div style="margin-left:auto;"><span class="badge badge-green">CLOSED</span></div>
+      </div>
+      <div class="tier-arrow">↕</div>
+      <div class="tier-layer tier-pers">
+        <div class="tl">Persistence</div>
+        <div class="tc"><span>Repository</span><span>ORM</span><span>Cache</span></div>
+        <div style="margin-left:auto;"><span class="badge badge-yellow">CLOSED</span></div>
+      </div>
+      <div class="tier-arrow">↕</div>
+      <div class="tier-layer tier-db">
+        <div class="tl">Database</div>
+        <div class="tc"><span>PostgreSQL</span><span>MongoDB</span></div>
+        <div style="margin-left:auto;"><span class="badge badge-red">DATA</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mnemonic">
+    <div class="mnemonic-icon">🧅</div>
+    <div>
+      <h4>Mnemonic — "PBP-DB" (Think: Pretty Big Python Database)</h4>
+      <div class="abbrev-row"><div class="abbrev-key">P</div><div class="abbrev-val"><strong>Presentation</strong> — what the user sees</div></div>
+      <div class="abbrev-row"><div class="abbrev-key">B</div><div class="abbrev-val"><strong>Business</strong> — rules and logic</div></div>
+      <div class="abbrev-row"><div class="abbrev-key">P</div><div class="abbrev-val"><strong>Persistence</strong> — data access layer</div></div>
+      <div class="abbrev-row"><div class="abbrev-key">DB</div><div class="abbrev-val"><strong>Database</strong> — raw data storage</div></div>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:13.5px; margin:14px 0 8px;">The <strong>3 Principles</strong> of Multi-Tier:</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>#</th><th>Principle</th><th>What it means</th></tr>
+      <tr><td><span class="badge badge-blue">1</span></td><td><strong>Isolated</strong></td><td>Changes in one layer don't break others</td></tr>
+      <tr><td><span class="badge badge-green">2</span></td><td><strong>Separation of Concerns</strong></td><td>Each layer only handles its own logic</td></tr>
+      <tr><td><span class="badge badge-yellow">3</span></td><td><strong>Closed Layers</strong></td><td>Requests pass through each layer in order. An <em>open</em> layer can be skipped.</td></tr>
+    </table>
+  </div>
+
+  <div class="mnemonic">
+    <div class="mnemonic-icon">⚠️</div>
+    <div>
+      <h4>Watch Out — "Architecture Sinkhole"</h4>
+      <p>Happens when requests pass through many layers with <strong>no meaningful processing</strong> at each. Layers just forward data without adding value — wastes overhead.</p>
+    </div>
+  </div>
+
+  <div class="procon">
+    <div class="pros">
+      <h4>✅ Pros</h4>
+      <ul>
+        <li>Greater scalability per layer</li>
+        <li>Better security (data layer isolated)</li>
+        <li>Easier to maintain (isolation)</li>
+        <li>Easy to test (swap dummy layers)</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>❌ Cons</h4>
+      <ul>
+        <li>Hard to design &amp; implement</li>
+        <li>Too many layers → complexity</li>
+        <li>Architecture sinkhole risk</li>
+        <li>Can drift into monolith without discipline</li>
+      </ul>
+    </div>
+  </div>
+
+<pre><span class="cm"># Flask web app = classic 3-tier example</span>
+
+<span class="cm"># TIER 1 — Presentation (route returns HTML)</span>
+<span class="fn">@app</span>.route(<span class="str">'/users'</span>)
+<span class="kw">def</span> <span class="fn">get_users_view</span>():
+    users = <span class="fn">user_service</span>.get_all()  <span class="cm"># calls tier 2</span>
+    <span class="kw">return</span> <span class="fn">render_template</span>(<span class="str">'users.html'</span>, users=users)
+
+<span class="cm"># TIER 2 — Business Logic</span>
+<span class="kw">class</span> <span class="cls">UserService</span>:
+    <span class="kw">def</span> <span class="fn">get_all</span>(self):
+        users = user_repo.<span class="fn">find_all</span>()    <span class="cm"># calls tier 3</span>
+        <span class="kw">return</span> [u <span class="kw">for</span> u <span class="kw">in</span> users <span class="kw">if</span> u.active]
+
+<span class="cm"># TIER 3 — Data / Persistence</span>
+<span class="kw">class</span> <span class="cls">UserRepository</span>:
+    <span class="kw">def</span> <span class="fn">find_all</span>(self):
+        <span class="kw">return</span> db.session.<span class="fn">query</span>(User).<span class="fn">all</span>()  <span class="cm"># hits DB</span></pre>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 4 — REST
+════════════════════════════════════ -->
+<div id="rest">
+  <div class="section-head">
+    <span class="section-num">§ 4</span>
+    <h2>REST — Representational State Transfer</h2>
+  </div>
+
+  <div class="card card-accent-left">
+    <p><span class="badge badge-purple">Definition</span> An architectural style that <strong>standardises web systems</strong>. Web services conforming to REST are called <strong>RESTful</strong>. It builds on Client-Server architecture.</p>
+  </div>
+
+  <p style="color:var(--muted); font-size:13.5px; margin: 14px 0 10px;">The <strong>6 Constraints</strong> of REST:</p>
+
+  <div class="mnemonic">
+    <div class="mnemonic-icon">🔑</div>
+    <div>
+      <h4>Mnemonic — "CS SC CU" (Client/Server, Stateless, Cache, Layered, Code, Uniform)</h4>
+      <p>
+        <strong>C</strong>lient-Server ·
+        <strong>S</strong>tateless ·
+        <strong>C</strong>acheable ·
+        <strong>L</strong>ayered ·
+        <strong>C</strong>ode on Demand ·
+        <strong>U</strong>niform Interface
+      </p>
+      <p>Or: <strong>"Cats Sleep Calmly, Lounging, Completely Undisturbed"</strong></p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>#</th><th>Constraint</th><th>Plain English</th></tr>
+      <tr><td><span class="badge badge-blue">1</span></td><td><strong>Client-Server</strong></td><td>Client and server evolve independently</td></tr>
+      <tr><td><span class="badge badge-green">2</span></td><td><strong>Stateless</strong></td><td>Each request is self-contained; server stores no session</td></tr>
+      <tr><td><span class="badge badge-yellow">3</span></td><td><strong>Cacheable</strong></td><td>Clients/proxies may cache server responses</td></tr>
+      <tr><td><span class="badge badge-purple">4</span></td><td><strong>Layered System</strong></td><td>Client can't tell if it's talking to the end server or a proxy</td></tr>
+      <tr><td><span class="badge badge-red">5</span></td><td><strong>Code on Demand</strong> ⚡ optional</td><td>Server can send executable code (e.g. JavaScript) to client</td></tr>
+      <tr><td><span class="badge badge-blue">6</span></td><td><strong>Uniform Interface</strong></td><td>Standardised way to make requests &amp; receive responses</td></tr>
+    </table>
+  </div>
+
+  <p style="color:var(--muted); font-size:13.5px; margin: 16px 0 8px;"><strong>Uniform Interface = 4 Sub-Requirements (RRSS):</strong></p>
+
+  <div class="mnemonic">
+    <div class="mnemonic-icon">🎯</div>
+    <div>
+      <h4>Mnemonic — "RRSS" (Resources, Representations, Self-describing, State transfer)</h4>
+      <p><strong>R</strong>esource identification · <strong>R</strong>epresentation manipulation · <strong>S</strong>elf-descriptive messages · <strong>S</strong>tate transfer via links (HATEOAS)</p>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:13.5px; margin: 14px 0 8px;">HTTP Methods summary — Safe/Idempotent/Cacheable:</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Method</th><th>Action</th><th>Safe?</th><th>Idempotent?</th><th>Cacheable?</th></tr>
+      <tr><td><span class="badge badge-green">GET</span></td><td>Fetch a resource</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td><span class="badge badge-blue">POST</span></td><td>Submit / create</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓*</td></tr>
+      <tr><td><span class="badge badge-yellow">PUT</span></td><td>Replace resource</td><td class="cross">✗</td><td class="check">✓</td><td class="cross">✗</td></tr>
+      <tr><td><span class="badge badge-red">DELETE</span></td><td>Delete resource</td><td class="cross">✗</td><td class="check">✓</td><td class="cross">✗</td></tr>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Idempotent</strong> means: calling the method multiple times gives the same result as calling it once. DELETE twice = same as DELETE once (still deleted). POST twice = two records created!
+  </div>
+
+<pre><span class="cm"># RESTful API in Flask — CRUD on /users</span>
+<span class="kw">from</span> flask <span class="kw">import</span> Flask, jsonify, request
+
+<span class="fn">@app</span>.route(<span class="str">'/users'</span>, methods=[<span class="str">'GET'</span>])
+<span class="kw">def</span> <span class="fn">get_users</span>():                     <span class="cm"># Safe, Idempotent, Cacheable</span>
+    <span class="kw">return</span> <span class="fn">jsonify</span>(db.<span class="fn">get_all_users</span>())
+
+<span class="fn">@app</span>.route(<span class="str">'/users'</span>, methods=[<span class="str">'POST'</span>])
+<span class="kw">def</span> <span class="fn">create_user</span>():                   <span class="cm"># NOT safe — creates new record</span>
+    data = request.<span class="fn">get_json</span>()
+    user = db.<span class="fn">create</span>(data)
+    <span class="kw">return</span> <span class="fn">jsonify</span>(user), <span class="num">201</span>
+
+<span class="fn">@app</span>.route(<span class="str">'/users/&lt;id&gt;'</span>, methods=[<span class="str">'PUT'</span>])
+<span class="kw">def</span> <span class="fn">update_user</span>(id):                 <span class="cm"># Idempotent — same result every call</span>
+    db.<span class="fn">replace</span>(id, request.<span class="fn">get_json</span>())
+    <span class="kw">return</span> <span class="fn">jsonify</span>({<span class="str">'status'</span>: <span class="str">'updated'</span>})
+
+<span class="fn">@app</span>.route(<span class="str">'/users/&lt;id&gt;'</span>, methods=[<span class="str">'DELETE'</span>])
+<span class="kw">def</span> <span class="fn">delete_user</span>(id):                 <span class="cm"># Idempotent — can call twice safely</span>
+    db.<span class="fn">delete</span>(id)
+    <span class="kw">return</span> <span class="str">''</span>, <span class="num">204</span></pre>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 5 — PEER-TO-PEER
+════════════════════════════════════ -->
+<div id="p2p">
+  <div class="section-head">
+    <span class="section-num">§ 5</span>
+    <h2>Peer-to-Peer (P2P) Architecture</h2>
+  </div>
+
+  <div class="card card-accent-left">
+    <p><span class="badge badge-purple">Definition</span> Distributes tasks between <strong>equal participants (peers)</strong>. Unlike Client-Server (unequal roles), every peer is <strong>both supplier AND consumer</strong> — no central coordinator.</p>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-label">Pure P2P — Every Node Is Equal</div>
+    <div class="p2p-grid">
+      <div class="peer-node"><span class="pn-icon">💻</span>Peer A</div>
+      <div class="peer-node"><span class="pn-icon">💻</span>Peer B</div>
+      <div class="peer-node"><span class="pn-icon">💻</span>Peer C</div>
+      <div class="peer-node"><span class="pn-icon">💻</span>Peer D</div>
+      <div class="peer-node" style="border-color:rgba(199,125,255,0.5); color:var(--accent5)"><span class="pn-icon">🗂️</span>Tracker<br><span style="font-size:9px">(Hybrid P2P)</span></div>
+      <div class="peer-node"><span class="pn-icon">💻</span>Peer E</div>
+    </div>
+  </div>
+
+  <div class="mnemonic">
+    <div class="mnemonic-icon">🤝</div>
+    <div>
+      <h4>Remember: P2P = "Everyone brings food to the potluck"</h4>
+      <p>Nobody is the chef (server). Everyone contributes AND eats (supplier AND consumer). But if no one knows who has the potato salad — that's the <strong>flooding problem</strong>.</p>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:13.5px; margin: 14px 0 10px;"><strong>Pure P2P (Unstructured)</strong> — e.g. Gnutella</p>
+
+  <div class="procon">
+    <div class="pros">
+      <h4>✅ Pros</h4>
+      <ul>
+        <li>Cheap &amp; easy to set up</li>
+        <li>No central point of failure</li>
+        <li>Performance scales with users</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>❌ Cons</h4>
+      <ul>
+        <li>Flooding increases network traffic</li>
+        <li>Harder to secure</li>
+        <li>Content availability issues</li>
+        <li>Harder to control illegal content</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:13.5px; margin: 14px 0 8px;"><strong>Hybrid P2P</strong> — e.g. BitTorrent (uses a tracker server)</p>
+
+  <div class="callout">
+    <strong>BitTorrent Flow:</strong> Peer A wants a file → contacts <em>tracker</em> → tracker finds peers with pieces → Peer A downloads pieces from multiple peers simultaneously (maximising upload bandwidth) → Peer A can now share pieces it has. This is <strong>hybrid</strong>: tracker = Client-Server, file sharing = P2P.
+  </div>
+
+<pre><span class="cm"># BitTorrent-style hybrid P2P pseudocode</span>
+<span class="kw">class</span> <span class="cls">Peer</span>:
+    <span class="kw">def</span> <span class="fn">download</span>(self, resource_name):
+        <span class="cm"># Step 1: Contact tracker (Client-Server part)</span>
+        peers_with_resource = tracker.<span class="fn">find_peers</span>(resource_name)
+
+        <span class="cm"># Step 2: Get pieces from multiple peers (P2P part)</span>
+        pieces = []
+        <span class="kw">for</span> peer <span class="kw">in</span> peers_with_resource:
+            piece = peer.<span class="fn">request_piece</span>()
+            pieces.<span class="fn">append</span>(piece)
+            <span class="cm"># I can now share this piece with others too!</span>
+            self.available_pieces.<span class="fn">add</span>(piece)
+
+        <span class="kw">return</span> <span class="fn">assemble</span>(pieces)</pre>
+
+  <div class="self-check">
+    <h4>🧪 Quick Self-Check</h4>
+    <ol>
+      <li>What is the key difference between Client-Server and P2P?</li>
+      <li>What makes BitTorrent a <em>hybrid</em> P2P system?</li>
+      <li>What is "flooding" and why is it a problem?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     COMPARISON SUMMARY
+════════════════════════════════════ -->
+<div>
+  <div class="section-head">
+    <span class="section-num">§ 6</span>
+    <h2>Quick Comparison Table</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Style</th><th>Structure</th><th>Scalability</th><th>Failure Risk</th><th>Example</th></tr>
+      <tr>
+        <td><strong>Monolithic</strong></td>
+        <td>Single unit</td>
+        <td>1D (run copies)</td>
+        <td>Whole app fails</td>
+        <td>MS Word</td>
+      </tr>
+      <tr>
+        <td><strong>Client-Server</strong></td>
+        <td>2 roles</td>
+        <td>Add servers</td>
+        <td>Server failure</td>
+        <td>Browser + Website</td>
+      </tr>
+      <tr>
+        <td><strong>Multi-Tier</strong></td>
+        <td>N layers</td>
+        <td>Scale per layer</td>
+        <td>Layer failure</td>
+        <td>Flask + DB</td>
+      </tr>
+      <tr>
+        <td><strong>REST</strong></td>
+        <td>Stateless C-S</td>
+        <td>Very scalable</td>
+        <td>Server failure</td>
+        <td>Any Web API</td>
+      </tr>
+      <tr>
+        <td><strong>Pure P2P</strong></td>
+        <td>Flat equals</td>
+        <td>Scales with peers</td>
+        <td>No central point</td>
+        <td>Gnutella</td>
+      </tr>
+      <tr>
+        <td><strong>Hybrid P2P</strong></td>
+        <td>P2P + C-S</td>
+        <td>Very scalable</td>
+        <td>Tracker is SPOF</td>
+        <td>BitTorrent, Skype</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>Lecture 6 · Architecture Styles Part 1 · Study Notes</footer>
+
+<script>
+  const pb = document.getElementById('pb');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    pb.style.width = pct + '%';
+  });
+</script>
+</body>
+</html>
